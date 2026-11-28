@@ -23,6 +23,8 @@ const allowedHosts = (
 const app = express();
 const angularApp = new AngularNodeAppEngine({
   allowedHosts,
+  // Nginx overwrites these headers before forwarding to the loopback SSR server.
+  trustProxyHeaders: ['x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port'],
 });
 
 app.get('/health', async (_req: Request, res: ExpressResponse) => {
