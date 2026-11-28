@@ -21,10 +21,11 @@ const allowedHosts = (
 );
 
 const app = express();
+// Nginx overwrites these three headers before forwarding to the loopback SSR server.
+const angularProxyHeaders = ['x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port'];
 const angularApp = new AngularNodeAppEngine({
   allowedHosts,
-  // Nginx overwrites these headers before forwarding to the loopback SSR server.
-  trustProxyHeaders: ['x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port'],
+  trustProxyHeaders: angularProxyHeaders,
 });
 
 app.get('/health', async (_req: Request, res: ExpressResponse) => {
@@ -85,6 +86,14 @@ app.use(async (req, res, next) => {
   }
 
   try {
+    // Angular falls back to client rendering when it receives untrusted
+    // X-Forwarded-* headers. Its renderer only needs the public URL headers.
+    for (const header of Object.keys(req.headers)) {
+      if (header === 'forwarded' ||
+          (header.startsWith('x-forwarded-') && !angularProxyHeaders.includes(header))) {
+        delete req.headers[header];
+      }
+    }
     const response = await angularApp.handle(req);
 
     if (response) {
