@@ -34,33 +34,45 @@
     ]
   },
   "overrides": {
-    "@hono/node-server": "1.19.14",
-    "hono": "4.12.14",
-    "vite": "7.3.2"
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.23",
+    "vite": "7.3.8",
+    "cacache": {
+      "glob": "14.0.6"
+    },
+    "@npmcli/package-json": {
+      "glob": "14.0.6"
+    },
+    "ignore-walk": {
+      "minimatch": "11.0.9"
+    },
+    "@tufjs/models": {
+      "minimatch": "11.0.9"
+    }
   },
   "private": true,
   "packageManager": "npm@11.8.0",
   "dependencies": {
-    "@angular/animations": "21.2.9",
-    "@angular/cdk": "21.2.6",
-    "@angular/common": "21.2.9",
-    "@angular/compiler": "21.2.9",
-    "@angular/core": "21.2.9",
-    "@angular/forms": "21.2.9",
-    "@angular/material": "21.2.6",
-    "@angular/platform-browser": "21.2.9",
-    "@angular/platform-server": "21.2.9",
-    "@angular/router": "21.2.9",
-    "@angular/ssr": "21.2.5",
+    "@angular/animations": "21.2.26",
+    "@angular/cdk": "21.2.14",
+    "@angular/common": "21.2.26",
+    "@angular/compiler": "21.2.26",
+    "@angular/core": "21.2.26",
+    "@angular/forms": "21.2.26",
+    "@angular/material": "21.2.14",
+    "@angular/platform-browser": "21.2.26",
+    "@angular/platform-server": "21.2.26",
+    "@angular/router": "21.2.26",
+    "@angular/ssr": "21.2.31",
     "apexcharts": "^5.10.4",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular/build": "21.2.5",
-    "@angular/cli": "21.2.5",
-    "@angular/compiler-cli": "21.2.9",
+    "@angular/build": "21.2.31",
+    "@angular/cli": "21.2.31",
+    "@angular/compiler-cli": "21.2.26",
     "@eslint/js": "^9.39.4",
     "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",

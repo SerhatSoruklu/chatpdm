@@ -38,7 +38,8 @@ const manifestPolicies = [
       'typescript-eslint',
     ],
     allowedOverrides: {
-      'follow-redirects': '1.16.0',
+      'follow-redirects': '1.16.3',
+      nodemon: { minimatch: '11.0.9' },
     },
   },
   {
@@ -75,9 +76,13 @@ const manifestPolicies = [
       'vitest',
     ],
     allowedOverrides: {
-      '@hono/node-server': '1.19.14',
-      hono: '4.12.14',
-      vite: '7.3.2',
+      '@hono/node-server': '2.1.11',
+      hono: '4.13.23',
+      vite: '7.3.8',
+      cacache: { glob: '14.0.6' },
+      '@npmcli/package-json': { glob: '14.0.6' },
+      'ignore-walk': { minimatch: '11.0.9' },
+      '@tufjs/models': { minimatch: '11.0.9' },
     },
   },
 ];
@@ -146,7 +151,7 @@ function verifyManifest(policy) {
 
   const unexpectedOverrides = actualOverrideNames.filter((name) => !Object.prototype.hasOwnProperty.call(policy.allowedOverrides || {}, name));
   const missingOverrides = allowedOverrideEntries
-    .filter(([name, expectedValue]) => actualOverrides[name] !== expectedValue)
+    .filter(([name, expectedValue]) => JSON.stringify(actualOverrides[name]) !== JSON.stringify(expectedValue))
     .map(([name]) => name);
 
   if (unexpectedOverrides.length > 0 || missingOverrides.length > 0) {
