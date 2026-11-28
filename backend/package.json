@@ -51,7 +51,7 @@
     "dotenv": "^17.3.1",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
-    "mongoose": "^9.3.3"
+    "mongoose": "^9.13.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
@@ -62,6 +62,9 @@
     "typescript-eslint": "^8.58.0"
   },
   "overrides": {
-    "follow-redirects": "1.16.0"
+    "follow-redirects": "1.16.3",
+    "nodemon": {
+      "minimatch": "11.0.9"
+    }
   }
 }
